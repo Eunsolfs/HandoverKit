@@ -30,6 +30,7 @@ const businessSection: AppNavSection = {
   label: "业务",
   items: [
     { icon: LayoutDashboardIcon, label: "工作台", path: "/" },
+    { icon: BoxesIcon, label: "物品库存", path: "/inventory" },
     { icon: ClipboardListIcon, label: "交接记录", path: "/records" },
     { icon: BoxesIcon, label: "用物消耗", path: "/usage" },
     { icon: QrCodeIcon, label: "扫码入口", path: "/scan" },

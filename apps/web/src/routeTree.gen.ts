@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
 import { Route as AppScanRouteImport } from './routes/_app/scan'
 import { Route as ScanTokenRouteImport } from './routes/scan/$token'
 import { Route as AppAdminExceptionsRouteImport } from './routes/_app/admin/exceptions'
@@ -38,6 +39,11 @@ const LoginRoute = LoginRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInventoryRoute = AppInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
   getParentRoute: () => AppRoute,
 } as any)
 const AppScanRoute = AppScanRouteImport.update({
@@ -109,6 +115,7 @@ const AppUsageIndexRoute = AppUsageIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/inventory': typeof AppInventoryRoute
   '/scan': typeof AppScanRoute
   '/scan/$token': typeof ScanTokenRoute
   '/admin/exceptions': typeof AppAdminExceptionsRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/inventory': typeof AppInventoryRoute
   '/scan': typeof AppScanRoute
   '/scan/$token': typeof ScanTokenRoute
   '/': typeof AppIndexRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/inventory': typeof AppInventoryRoute
   '/_app/scan': typeof AppScanRoute
   '/scan/$token': typeof ScanTokenRoute
   '/_app/': typeof AppIndexRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
+    | '/inventory'
     | '/scan'
     | '/scan/$token'
     | '/admin/exceptions'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/inventory'
     | '/scan'
     | '/scan/$token'
     | '/'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/login'
+    | '/_app/inventory'
     | '/_app/scan'
     | '/scan/$token'
     | '/_app/'
@@ -241,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/inventory': {
+      id: '/_app/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof AppInventoryRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/scan': {
@@ -338,6 +357,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppInventoryRoute: typeof AppInventoryRoute
   AppScanRoute: typeof AppScanRoute
   AppIndexRoute: typeof AppIndexRoute
   AppAdminExceptionsRoute: typeof AppAdminExceptionsRoute
@@ -354,6 +374,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppInventoryRoute: AppInventoryRoute,
   AppScanRoute: AppScanRoute,
   AppIndexRoute: AppIndexRoute,
   AppAdminExceptionsRoute: AppAdminExceptionsRoute,
